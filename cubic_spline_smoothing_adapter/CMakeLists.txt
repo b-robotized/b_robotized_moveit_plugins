@@ -10,17 +10,17 @@ add_library(cubic_spline_smoothing SHARED
   src/cubic_spline_smoothing.cpp
 )
 target_include_directories(cubic_spline_smoothing PUBLIC include)
-ament_target_dependencies(cubic_spline_smoothing moveit_core)
+target_link_libraries(cubic_spline_smoothing PUBLIC ${moveit_core_TARGETS})
 
 add_library(cubic_spline_smoothing_adapter SHARED
   src/cubic_spline_smoothing_adapter.cpp
 )
 target_include_directories(cubic_spline_smoothing_adapter PUBLIC include)
-target_link_libraries(cubic_spline_smoothing_adapter cubic_spline_smoothing)
-ament_target_dependencies(cubic_spline_smoothing_adapter
-  moveit_core
-  pluginlib
-  rclcpp
+target_link_libraries(cubic_spline_smoothing_adapter PUBLIC
+  cubic_spline_smoothing
+  ${moveit_core_TARGETS}
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 # Export the plugin description
@@ -42,8 +42,12 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_cubic_spline_smoothing test/test_cubic_spline_smoothing.cpp)
   target_include_directories(test_cubic_spline_smoothing PRIVATE include)
-  target_link_libraries(test_cubic_spline_smoothing cubic_spline_smoothing)
-  ament_target_dependencies(test_cubic_spline_smoothing moveit_core urdf srdfdom)
+  target_link_libraries(test_cubic_spline_smoothing
+    cubic_spline_smoothing
+    ${moveit_core_TARGETS}
+    urdf::urdf
+    srdfdom::srdfdom
+  )
 endif()
 
 ament_package()
